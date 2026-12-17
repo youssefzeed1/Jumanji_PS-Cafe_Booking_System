@@ -1,0 +1,44 @@
+# What it does: every time you push code or open a pull request,
+# GitHub starts a clean Linux machine and checks that  project
+# still compiles. If something is broken, we see a red ❌ instead of
+# finding out after deploying.
+
+name: CI                      # The name shown in the repo's "Actions" tab
+
+on:                           # WHEN should this run?
+  push:
+    branches: [main]          # when you push to main
+  pull_request:               # and when you open/update any pull request
+
+concurrency:                  # If you push twice quickly, cancel the older run
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:                      # One job, named "check"
+    runs-on: ubuntu-latest    # The fresh machine GitHub gives you
+    timeout-minutes: 15       # Safety: kill it if it hangs
+
+    steps:                    # Steps run top to bottom; any failure stops the job
+      - name: Download your code
+        uses: actions/checkout@v4
+
+      - name: Install Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm          # Re-use downloaded packages to make runs faster
+
+      - name: Install dependencies
+        run: npm ci           # Exact versions from package-lock.json
+
+      - name: Typecheck (TypeScript errors)
+        run: npm run typecheck
+
+      - name: Build (same as production)
+        run: npm run build
+        env:                  # Fake values: the build only needs these to exist.
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
+          # Real keys are NOT needed here and must never be put in this file.
