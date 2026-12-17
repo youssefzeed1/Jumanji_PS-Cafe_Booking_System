@@ -1,4 +1,4 @@
-# What it does: every time you push code or open a pull request,
+# What it does: every time you push code or open a pull request
 # GitHub starts a clean Linux machine and checks that  project
 # still compiles. If something is broken, we see a red ❌ instead of
 # finding out after deploying.
