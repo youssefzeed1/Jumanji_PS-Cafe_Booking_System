@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Jumanji PS & Cafe — base theme
+  Deep navy surfaces (from the logo disc), red→yellow brand gradient
+  reserved for wordmark / primary CTAs, cyan reserved for live signals.
+*/
+@layer base {
+  :root {
+    --background: 232 63% 7%;
+    --foreground: 226 47% 96%;
+
+    --card: 230 44% 14%;
+    --card-foreground: 226 47% 96%;
+
+    --popover: 230 44% 14%;
+    --popover-foreground: 226 47% 96%;
+
+    --primary: 4 78% 54%;
+    --primary-foreground: 226 47% 96%;
+
+    --secondary: 230 40% 20%;
+    --secondary-foreground: 226 47% 96%;
+
+    --muted: 230 30% 20%;
+    --muted-foreground: 228 22% 65%;
+
+    --accent: 44 100% 63%;
+    --accent-foreground: 232 63% 7%;
+
+    --destructive: 4 78% 54%;
+    --destructive-foreground: 226 47% 96%;
+
+    --border: 230 40% 22%;
+    --input: 230 40% 22%;
+    --ring: 4 78% 54%;
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image: radial-gradient(
+      circle at 50% -10%,
+      rgba(232, 53, 44, 0.12) 0%,
+      rgba(8, 11, 29, 0) 60%
+    );
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+/* RTL support for Arabic locale */
+html[dir="rtl"] {
+  text-align: right;
+}
+
+/* Reduced motion respected globally */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Brand gradient text utility (JUMANJI wordmark) */
+.text-jumanji-gradient {
+  background-image: linear-gradient(90deg, #E8352C 0%, #FFC93C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

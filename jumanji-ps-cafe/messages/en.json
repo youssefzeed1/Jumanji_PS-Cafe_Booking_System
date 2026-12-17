@@ -1,0 +1,28 @@
+{
+  "brand": {
+    "name": "JUMANJI",
+    "tagline": "PlayStation & Cafe"
+  },
+  "nav": {
+    "home": "Home",
+    "booking": "Book a Room",
+    "rooms": "Rooms",
+    "login": "Log In",
+    "signup": "Sign Up",
+    "myBookings": "My Bookings",
+    "admin": "Dashboard"
+  },
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "back": "Back",
+    "comingSoon": "Coming soon"
+  },
+  "home": {
+    "heroTitle": "Level up your session",
+    "heroSubtitle": "Book a PlayStation room at Jumanji and game with your crew.",
+    "cta": "Book Now"
+  }
+}
